@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zest English | Fix the grammar mistakes your agents still make on live calls</title>
-<meta name="description" content="Simple, story-driven mobile games that train BPO and call-centre agents on the essential grammar points fluent speakers still get wrong: prepositions, irregular verbs and phrasal verbs. Free pilot for 20 agents.">
+<title>Zest English | Agents who sound sure of their English earn customer trust</title>
+<meta name="description" content="Simple, interactive story games that help BPO and call-centre agents get prepositions and verbs right, so they speak with confidence. Free pilot for 20 agents.">
 <style>
   :root{
     --ink:#1c2a24; --muted:#54635b; --bg:#fbf8ef; --card:#ffffff;
@@ -16,44 +16,52 @@
   a{color:var(--green)}
   img{max-width:100%;height:auto}
   .wrap{max-width:960px;margin:0 auto;padding:0 20px}
-  header.top{padding:14px 0;border-bottom:1px solid var(--line);background:var(--bg)}
-  header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;font-size:1.15rem;color:var(--green-dark);text-decoration:none}
-  .brand img{width:64px;height:64px;object-fit:contain}
-  .brand span{color:var(--zest);-webkit-text-stroke:.5px var(--green-dark)}
-  .toplink{font-size:.95rem;font-weight:600}
+
+  /* header: big centred wordmark, small logo to the side */
+  header.top{padding:26px 0 22px;border-bottom:1px solid var(--line);background:var(--bg)}
+  header.top .wrap{position:relative;text-align:center}
+  .brand{font-weight:800;letter-spacing:.5px;font-size:clamp(2.6rem,9vw,4.6rem);line-height:1;color:var(--green-dark);text-decoration:none;display:inline-block}
+  .brand span{color:var(--zest);-webkit-text-stroke:1px var(--green-dark)}
+  .sidelogo{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:44px;height:44px;object-fit:contain}
+  @media (max-width:560px){.sidelogo{display:none}}
+
   .btn{display:inline-block;background:var(--zest);color:#1c2a24;text-decoration:none;font-weight:800;padding:15px 28px;border-radius:10px;border:2px solid var(--zest);font-size:1.1rem}
   .btn:hover,.btn:focus{background:#ffd23f;border-color:#ffd23f}
-  .hero{background:var(--green-dark);color:#fff;padding:56px 0 48px}
-  .hero .cols{display:grid;grid-template-columns:1fr;gap:36px;align-items:center;max-width:960px}
-  .hero h1{font-size:clamp(1.9rem,4.6vw,2.9rem);line-height:1.15;margin:0 0 16px}
-  .hero p.lead{font-size:1.2rem;margin:0 0 14px;color:#e6efe9}
-  .hero .facts{margin:18px 0 0;padding:0;list-style:none;color:#c5d6cc;font-size:.98rem}
-  .hero .facts li{margin:4px 0}
-  .shot{margin:0}
-  .shot img{display:block;width:100%;border-radius:14px;border:3px solid var(--zest);box-shadow:0 8px 24px rgba(0,0,0,.35)}
-  .shot figcaption{font-size:.85rem;color:#c5d6cc;margin-top:8px;text-align:center}
-  @media (max-width:760px){.hero .cols{grid-template-columns:1fr}.shot{max-width:320px;margin:0 auto}}
+
+  .hero{background:var(--green-dark);color:#fff;padding:60px 0 52px}
+  .hero h1{font-size:clamp(1.9rem,4.8vw,3rem);line-height:1.15;margin:0 0 20px;max-width:24ch}
+  .hero p{font-size:1.2rem;max-width:62ch;margin:0 0 14px;color:#e6efe9}
+  .hero .byline{font-size:1rem;color:#c5d6cc;border-left:4px solid var(--zest);padding-left:14px;margin-top:22px}
+  .hero .offer{display:inline-block;margin-top:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:14px 18px;color:#fff;font-size:1.05rem;max-width:62ch}
+  .hero .offer strong{color:var(--zest)}
+
   section{padding:56px 0;border-bottom:1px solid var(--line)}
   h2{font-size:1.75rem;line-height:1.25;margin:0 0 14px;color:var(--green-dark)}
   h3{margin:0 0 6px;font-size:1.1rem}
   .intro{max-width:64ch;color:var(--muted);margin:0 0 28px}
-  .grid{display:grid;gap:18px}
+  .grid{display:grid;gap:20px}
   .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-  .stat{font-size:2.3rem;font-weight:800;color:var(--green);line-height:1.1;margin:0 0 4px}
-  .tag{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:10px;letter-spacing:.3px}
-  .live{background:#dff2e6;color:#14532d}
-  .next{background:#e9e9e4;color:#44504a}
-  .small-print{font-size:.9rem;color:var(--muted)}
-  ul.clean{padding-left:20px;margin:8px 0}
-  ul.clean li{margin:6px 0}
-  .callout{background:#fff6d6;border-left:5px solid var(--zest);padding:16px 20px;border-radius:8px;max-width:70ch}
+
+  /* game tiles with image */
+  .game{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .gimg{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,#1f5a43,#143d2d);display:flex;align-items:center;justify-content:center;text-align:center;padding:18px}
+  .gimg::before{content:attr(data-title);color:#fff;font-weight:800;font-size:1.2rem;line-height:1.25}
+  .gimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+  .game .body{padding:18px 20px 22px}
+  .tag{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:8px;letter-spacing:.3px;background:#dff2e6;color:#14532d}
+  .more{margin-top:18px;color:var(--muted)}
+
+  .small-print{font-size:.9rem;color:var(--muted);max-width:72ch}
+
   .pilot{background:var(--green-dark);color:#fff;border-radius:18px;padding:36px}
   .pilot h2{color:#fff}
   .pilot p{color:#e6efe9}
   .pilot ul{padding-left:20px}
+  .pilot .price{background:rgba(255,255,255,.08);border-radius:10px;padding:12px 16px;margin:16px 0}
   .pilot .after{font-size:.95rem;color:#c5d6cc;margin-top:12px}
+
   footer{padding:36px 0 60px;color:var(--muted);font-size:.9rem}
   footer h4{margin:0 0 8px;color:var(--ink);font-size:1rem}
   footer ol{padding-left:20px;margin:0 0 18px}
@@ -65,132 +73,87 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="logo.png" alt="" onerror="this.style.display='none'">Zest <span>English</span></a>
-    <!-- TODO: change logo.png to the exact filename of the lion logo in your repo. The image hides itself if the file is not found. -->
-    <a class="toplink" href="#pilot">Free pilot &darr;</a>
+    <img class="sidelogo" src="logo.png" alt="" onerror="this.style.display='none'">
+    <!-- TODO: change logo.png to the exact filename of the Zafir logo in your repo. It hides itself if the file is not found. -->
+    <a class="brand" href="#top">Zest <span>English</span></a>
   </div>
 </header>
 
 <main id="top">
 
-<!-- HERO -->
+<!-- HERO: confidence hook, then price and session length -->
 <div class="hero">
-  <div class="wrap cols">
-    <div>
-      <h1>Fix the grammar mistakes your agents still make on live calls.</h1>
-      <p class="lead">Simple, story-driven games for the essential grammar points that fluent speakers still get wrong: prepositions, irregular verbs, and phrasal verbs next. More to come.</p>
-      <p class="lead">Easy to follow, easy to pick up, and the story pulls agents on to the next question.</p>
-      <ul class="facts">
-        <li>Plays on the Android phones your agents already have</li>
-        <li>Nothing to install centrally, nothing to administer</li>
-        <li>Free pilot: 20 agents, full access, 30 days</li>
-      </ul>
-    </div>
-    <!-- GRAPHICS LATER: a game screenshot (e.g. the airport scene) can go here as a <figure class="shot"> beside the headline. -->
+  <div class="wrap">
+    <h1>Agents who aren't worried about their grammar sound sure of what they're saying.</h1>
+    <p>And customers trust people who sound sure.</p>
+    <p>When prepositions and verb forms are automatic, an agent stops second-guessing every sentence. They speak more clearly, more fluently and with more confidence. Zest English builds that, through simple story games played on a phone.</p>
+    <p class="offer"><strong>Five to ten minutes a session.</strong> Free pilot for 20 of your agents. After that, just 50 cents per game, per agent.</p>
+    <!-- TODO: confirm the price wording (50 cents per game, per agent) and that volume terms are available. -->
+    <p class="byline">I'm an English teacher, and I've learned a second language myself. When I know my prepositions and verbs are right, I stop worrying about them, and everything else I say improves.</p>
+    <!-- TODO: approve or reword the personal line above, or delete it. -->
   </div>
 </div>
-
-<!-- PROBLEM -->
-<section id="problem">
-  <div class="wrap">
-    <h2>Reading is strong. Live conversation is where it slips.</h2>
-    <p class="intro">In India, EF scores reading at 531, but listening at 408 and speaking at 454. Agents know the English. They hesitate when it has to come out fast, on a call.<sup><a href="#s1">1</a></sup></p>
-
-    <div class="grid g3">
-      <div class="card">
-        <p class="stat">408</p>
-        <p>India's EF listening score, against 531 for reading.<sup><a href="#s1">1</a></sup></p>
-      </div>
-      <div class="card">
-        <p class="stat">#69 of 117</p>
-        <p>India's rank in the EF English Proficiency Index 2026, with a score of 479 against a global average of 485.<sup><a href="#s1">1</a></sup></p>
-      </div>
-      <div class="card">
-        <p class="stat">5th year</p>
-        <p>Global English proficiency fell for the fifth consecutive year.<sup><a href="#s1">1</a></sup></p>
-      </div>
-    </div>
-    <p class="small-print" style="margin-top:14px">EF's data comes from self-selected online test takers, so treat it as a broad indicator, not a measure of any one workforce.</p>
-
-    <h3 style="margin-top:34px">Where the mistakes cluster</h3>
-    <p style="max-width:68ch">Research on advanced learners' writing has found prepositions to be among the largest categories of error, even at intermediate to advanced level.<sup><a href="#s2">2</a></sup> They are small, frequent, and rarely fixed by general courses. Irregular verbs and phrasal verbs are the same kind of problem: no rule to learn, only practice.</p>
-    <!-- TODO before sending: confirm exact wording and figures against the original Chodorow et al. (2007) paper and the Bitchener et al. (2005) study it cites. -->
-  </div>
-</section>
-
-<!-- SIMPLE ON PURPOSE -->
-<section id="simple">
-  <div class="wrap">
-    <h2>Simple on purpose</h2>
-    <p class="intro">This is not workplace training. It's a game agents can play on the train, on the bus, or at home. The simplicity is the point.</p>
-
-    <div class="grid g3">
-      <div class="card">
-        <h3>Easy to follow</h3>
-        <p>Every question is a short sentence with a gap and a few answers to tap. No manual, no onboarding, no login to manage.</p>
-      </div>
-      <div class="card">
-        <h3>Practice that sticks</h3>
-        <p>The same grammar points come back in new, easy-to-understand contexts. That repetition is what makes the right word automatic.</p>
-      </div>
-      <div class="card">
-        <h3>A story they want to finish</h3>
-        <p>The adventure carries on across questions and across games. Agents keep playing because they want to know what happens next.</p>
-      </div>
-    </div>
-    <p class="small-print" style="margin-top:14px">Short, spaced practice is one of the better-supported ideas in second-language research.<sup><a href="#s3">3</a></sup></p>
-    <!-- TODO before sending: confirm the Kim & Webb (2022, Language Learning) findings and any figures against the original paper before adding numbers. -->
-  </div>
-</section>
 
 <!-- GAMES -->
 <section id="games">
   <div class="wrap">
     <h2>The games</h2>
-    <p class="intro">One grammar topic per game. Each game continues the story, and the series keeps growing. Each has a free section on Google Play, so you can try it before the pilot.</p>
+    <p class="intro">Each game has a free section on Google Play, so you can try it before the pilot.</p>
 
     <div class="grid g3">
-      <div class="card">
-        <span class="tag live">LIVE ON GOOGLE PLAY</span>
-        <h3>Jack and the Temple of Shadows</h3>
-        <p>Prepositions of place and time: <strong>at, in, on</strong>.</p>
-        <p><a href="https://play.google.com/store/apps/details?id=com.gamesforimprovingEnglish.jacktemple" rel="noopener">View on Google Play</a></p>
-        <!-- TODO: confirm this Play Store link opens the right app. -->
+      <div class="game">
+        <div class="gimg" data-title="Jack and the Temple of Shadows">
+          <img src="images/jack-temple.jpg" alt="Jack and the Temple of Shadows: Jack at an airport check-in desk with a sentence to complete and the choices at, in, on." onerror="this.style.display='none'">
+        </div>
+        <div class="body">
+          <span class="tag">LIVE ON GOOGLE PLAY</span>
+          <h3>Jack and the Temple of Shadows</h3>
+          <p>Prepositions: <strong>at, in, on</strong>.</p>
+        </div>
       </div>
-      <div class="card">
-        <span class="tag live">LIVE ON GOOGLE PLAY</span>
-        <h3>Jack, Jia and Zafir's Quest</h3>
-        <p>Positional prepositions: <strong>under, next to, between</strong> and more. Part 1 is available now; Part 2 continues the quest.</p>
-        <!-- TODO: add the Google Play link for this game. -->
-      </div>
-      <div class="card">
-        <span class="tag live">LIVE ON GOOGLE PLAY</span>
-        <h3>Zafir: Out of the Oasis</h3>
-        <p><strong>Irregular verbs</strong>, practised through a desert adventure. Part 1 is available now.</p>
-        <!-- TODO: add the Google Play link once Google has approved the game. Do not send this page before then. -->
-      </div>
-    </div>
 
-    <div class="grid" style="margin-top:18px">
-      <div class="card">
-        <span class="tag next">NEXT</span>
-        <h3>Phrasal verbs</h3>
-        <p>The next game in the series, with more grammar topics to follow.</p>
+      <div class="game">
+        <div class="gimg" data-title="Jack, Jia and Zafir's Quest">
+          <img src="images/jack-jia-zafir-quest.jpg" alt="Jack, Jia and Zafir's Quest: Jack, Jia and Zafir on a rooftop at sunrise with the Taj Mahal behind them." onerror="this.style.display='none'">
+        </div>
+        <div class="body">
+          <span class="tag">LIVE ON GOOGLE PLAY</span>
+          <h3>Jack, Jia and Zafir's Quest</h3>
+          <p>Prepositions of position: <strong>next to, on top of, under, below</strong> and more.</p>
+        </div>
+      </div>
+
+      <div class="game">
+        <div class="gimg" data-title="Zafir: Out of the Oasis">
+          <img src="images/out-of-the-oasis.jpg" alt="Zafir: Out of the Oasis: a desert caravan with a wall of sand rising on the horizon." onerror="this.style.display='none'">
+        </div>
+        <div class="body">
+          <span class="tag">LIVE ON GOOGLE PLAY</span>
+          <h3>Zafir: Out of the Oasis</h3>
+          <p><strong>Irregular verbs</strong>.</p>
+        </div>
       </div>
     </div>
+    <!-- TODO later: add free sample links (browser test pages) and Google Play links to each tile. Do not send this page until all three games are live. -->
+    <p class="more">Next: phrasal verbs, and more grammar topics to follow.</p>
   </div>
 </section>
 
-<!-- EVIDENCE -->
-<section id="evidence">
+<!-- PLAY IT ANYWHERE -->
+<section id="anywhere">
   <div class="wrap">
-    <h2>What the evidence does and doesn't say</h2>
-    <ul class="clean" style="max-width:68ch">
-      <li><strong>Prepositions are a persistent weak spot</strong> for advanced learners.<sup><a href="#s2">2</a></sup></li>
-      <li><strong>Spaced practice works</strong> for second-language learning, according to a 2022 meta-analysis in <em>Language Learning</em>.<sup><a href="#s3">3</a></sup></li>
-    </ul>
-    <div class="callout" style="margin-top:20px">
-      <strong>We haven't published data specific to our games, because that data doesn't exist yet.</strong> The research supports the method. It doesn't prove the games work for your agents. That's what the pilot is for: you measure it against your own call-quality scores.
+    <h2>Play it anywhere, anytime</h2>
+    <p class="intro">Your agents can play on the train, on the bus, or at home. No login, no course, no scheduled training.</p>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>Practice that becomes instinct</h3>
+        <p>Once the small words are instinct, agents stop second-guessing and speak with confidence.</p>
+      </div>
+      <div class="card">
+        <p style="margin:0">An interactive game with an engaging story that keeps your agents hooked from beginning to end, and eager to continue with the series.</p>
+        <!-- TODO: this box has no heading yet. Wording is a first draft to revise. -->
+      </div>
     </div>
   </div>
 </section>
@@ -200,13 +163,13 @@
   <div class="wrap">
     <div class="pilot">
       <h2>Try it with 20 of your agents. Free.</h2>
-      <p>A 30-day pilot with full access. We send you promo codes that unlock the complete games for your pilot group.</p>
+      <p>A 14-day pilot with full access. We send you promo codes that unlock the complete games for your pilot group.</p>
       <ul>
-        <li><strong>20 agents</strong>, full access, <strong>30 days</strong></li>
         <li>Agents play on their own Android phones, when it suits them</li>
         <li>You compare their progress and feedback with your own call-quality audits</li>
         <li>No integration, no contract, no cost</li>
       </ul>
+      <p class="price"><strong>After the pilot, you decide.</strong> The games cost 50 cents per game, per agent, with volume terms for larger teams.</p>
       <a class="btn" href="mailto:REPLACE-WITH-YOUR-EMAIL@example.com?subject=Zest%20English%20free%20pilot&body=Company%3A%0ARole%3A%0ANumber%20of%20agents%3A%0A">Start your free pilot now</a>
       <p class="after">We'll email you the access codes for your 20 agents.</p>
       <!-- TODO: replace the email address above with your real contact address. -->
@@ -214,12 +177,20 @@
   </div>
 </section>
 
-<!-- RELATIONSHIP -->
-<section id="ongoing" style="border-bottom:none">
+<!-- PARTNER -->
+<section id="ongoing">
   <div class="wrap">
-    <h2>An ongoing partner, not a one-off</h2>
+    <h2>Your partner in ongoing training, not a one-off</h2>
     <p style="max-width:66ch">Zest English is a growing series. Prepositions and irregular verbs are here, phrasal verbs are next, and more grammar topics will follow. Your team gets a steady supply of new, focused practice for continual training.</p>
-    <p style="max-width:66ch">Tell us which errors your agents make most often. It helps decide which topic we build next.</p>
+    <p style="max-width:66ch">Tell us which mistakes your agents make most often. It helps us decide which topic we build next.</p>
+  </div>
+</section>
+
+<!-- SMALL PRINT: evidence -->
+<section id="evidence" style="border-bottom:none;padding-top:0">
+  <div class="wrap">
+    <p class="small-print">In India, EF scores speaking at 454 and listening at 408, the skills a live call depends on.<sup><a href="#s1">1</a></sup> Spaced practice is one of the better-supported ideas in second-language research.<sup><a href="#s2">2</a></sup></p>
+    <!-- TODO before sending: confirm the EF India speaking and listening scores, and the Kim & Webb (2022) findings, against the originals. -->
   </div>
 </section>
 
@@ -230,8 +201,7 @@
     <h4>Sources</h4>
     <ol>
       <li id="s1">EF Education First, <em>EF English Proficiency Index 2026</em> (published 18 November 2026) and the India country fact sheet. <a href="https://www.ef.com/epi/" rel="noopener">ef.com/epi</a></li>
-      <li id="s2">Chodorow, M. et al. (2007), work on detecting preposition errors, citing Bitchener et al. (2005) on error categories among intermediate to advanced ESL writers.</li>
-      <li id="s3">Kim &amp; Webb (2022), meta-analysis of spaced practice in second-language learning, <em>Language Learning</em>.</li>
+      <li id="s2">Kim &amp; Webb (2022), meta-analysis of spaced practice in second-language learning, <em>Language Learning</em>.</li>
     </ol>
     <p>&copy; Zest English. Games published on Google Play by "Games for Improving English".</p>
   </div>
